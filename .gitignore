@@ -1,0 +1,14 @@
+# Secrets — NEVER commit
+.env
+
+# Dependencies
+node_modules/
+
+# Build output
+web/dist/
+
+# BLAST temporary workbench
+.tmp/
+
+# Logs
+*.log
