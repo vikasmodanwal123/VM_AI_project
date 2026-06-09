@@ -23,7 +23,7 @@ export default function App() {
       <Settings settings={settings} onChange={setSettings} />
       <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
         <input value={issueKey} onChange={(e) => setIssueKey(e.target.value)}
-          placeholder="KAN-5" style={{ flex: 1, padding: 8 }} />
+          aria-label="Jira issue key" placeholder="KAN-5" style={{ flex: 1, padding: 8 }} />
         <button onClick={run} disabled={loading || !issueKey.trim()}>
           {loading ? 'Generating…' : 'Generate Test Plan'}
         </button>
