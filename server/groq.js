@@ -65,3 +65,34 @@ export async function extractIssue(cfg, issue) {
   }
   const e = new Error('GROQ Extract returned malformed JSON twice.'); e.status = 502; e.cause = lastErr; throw e;
 }
+
+export function buildGeneratePrompt(n) {
+  const sections = PLAN_SECTIONS.map((s, i) => `${i + 1}. ## ${s}`).join('\n');
+  const gaps = n.gaps.length ? n.gaps.map((g) => `- ${g}`).join('\n') : '- (none reported)';
+  const ac = n.acceptanceCriteria.length ? n.acceptanceCriteria.map((a) => `- ${a}`).join('\n') : '- (none provided)';
+  return [
+    `Write a Standard QA Test Plan in Markdown for Jira issue ${n.key} (${n.issueType}).`,
+    `Use EXACTLY these top-level sections, in this order:`,
+    sections,
+    ``,
+    `Issue summary: ${n.summary}`,
+    `Description:\n${n.description || '(empty)'}`,
+    `Acceptance criteria:\n${ac}`,
+    `Known gaps (put these verbatim under "Open Questions / TBD"; do NOT invent answers):\n${gaps}`,
+    ``,
+    `"Sample Test Cases" MUST be a Markdown table with columns: ID | Title | Steps | Expected Result (3-6 rows).`,
+    `Where information is missing, write "TBD / needs clarification" rather than inventing it.`,
+  ].join('\n');
+}
+
+const GENERATE_SYSTEM =
+  'You are a senior QA lead writing a professional, deterministic test plan. ' +
+  'Follow the requested section order exactly. Never invent requirements.';
+
+export async function generatePlan(cfg, normalized) {
+  const messages = [
+    { role: 'system', content: GENERATE_SYSTEM },
+    { role: 'user', content: buildGeneratePrompt(normalized) },
+  ];
+  return groqChat(cfg, messages, false);
+}
