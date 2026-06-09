@@ -33,4 +33,6 @@ app.post('/api/generate', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 8787;
-app.listen(PORT, () => console.log(`BLAST proxy listening on http://localhost:${PORT}`));
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  app.listen(PORT, () => console.log(`BLAST proxy listening on http://localhost:${PORT}`));
+}
