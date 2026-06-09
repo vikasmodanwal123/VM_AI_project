@@ -1,0 +1,9 @@
+.env
+sys.env
+.git
+node_modules
+web/node_modules
+web/dist
+.tmp
+*.log
+.vercel
