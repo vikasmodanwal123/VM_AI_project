@@ -68,7 +68,7 @@ export const CASES_SYSTEM =
 export const buildCasesPrompt = (n) => [
   `Derive 5-12 test cases for Jira issue ${n.key} (${n.issueType}).`,
   `TestCase_ID format: ${n.key}-TC-001, ${n.key}-TC-002, ...`,
-  `Cover positive, negative, and boundary scenarios where applicable.`,
+  `Base them on the summary, description, and acceptance criteria below. Cover positive, negative, and boundary scenarios where applicable.`,
   ``,
   `Summary: ${n.summary || '(empty)'}`,
   `Description:\n${n.description || '(empty)'}`,
