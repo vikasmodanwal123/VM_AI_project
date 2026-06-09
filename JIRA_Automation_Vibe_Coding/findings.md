@@ -23,4 +23,14 @@
 - [ ] GROQ JSON mode reliability for the two structured docs.
 
 ## Discoveries
-_(populated as work proceeds)_
+
+- **KAN-5 live (2026-06-09):** Story "User Login Page", ~10 acceptance criteria. Extract +
+  all four generators produce correct output (plan/strategy = 9 sections each; cases ≈ 12 rows;
+  traceability ≈ 10 rows mapping AC → TC IDs).
+- **GROQ free-tier rate limit = 8000 tokens/minute (TPM)** on `openai/gpt-oss-120b`. Each
+  generation uses ~2.5–2.9k tokens, so firing all four back-to-back exceeds the per-minute cap
+  and returns **HTTP 429** ("try again in ~765ms"). **Self-anneal fix:** `groqChat` now honors the
+  `retry-after` header (seconds) with an exponential fallback, capped at 15s, up to 6 retries —
+  so single generations and "Generate All" pace through the limit automatically. Unit-tested
+  (mock fetch 429→200). After the fix, all four docs complete end-to-end for KAN-5.
+- GROQ JSON mode reliable for extract/cases/traceability; no malformed-JSON retries needed live.

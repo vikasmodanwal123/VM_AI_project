@@ -7,19 +7,32 @@ import {
 } from './prompts.js';
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions';
+const MAX_RATE_LIMIT_RETRIES = 6;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function groqChat(cfg, messages, jsonMode) {
-  const res = await fetch(GROQ_URL, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${cfg.groqKey}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model: cfg.groqModel, messages, temperature: 0.2,
-      ...(jsonMode ? { response_format: { type: 'json_object' } } : {}),
-    }),
-  });
-  if (!res.ok) { const e = new Error(`GROQ error ${res.status}: ${(await res.text()).slice(0, 300)}`); e.status = 502; throw e; }
-  const data = await res.json();
-  return data.choices?.[0]?.message?.content ?? '';
+// Calls GROQ. On HTTP 429 (free-tier tokens-per-minute limit), waits the server-advised
+// `retry-after` (seconds) — or an exponential fallback — and retries, so single calls and
+// "Generate All" survive the 8000 TPM cap. Other non-2xx → Error with .status 502.
+export async function groqChat(cfg, messages, jsonMode) {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(GROQ_URL, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${cfg.groqKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: cfg.groqModel, messages, temperature: 0.2,
+        ...(jsonMode ? { response_format: { type: 'json_object' } } : {}),
+      }),
+    });
+    if (res.status === 429 && attempt < MAX_RATE_LIMIT_RETRIES) {
+      const retryAfter = Number(res.headers.get('retry-after'));
+      const waitMs = Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 1500 * (attempt + 1);
+      await sleep(Math.min(waitMs, 15000));
+      continue;
+    }
+    if (!res.ok) { const e = new Error(`GROQ error ${res.status}: ${(await res.text()).slice(0, 300)}`); e.status = 502; throw e; }
+    const data = await res.json();
+    return data.choices?.[0]?.message?.content ?? '';
+  }
 }
 
 // retry a JSON-producing call once on malformed JSON (SyntaxError only)
