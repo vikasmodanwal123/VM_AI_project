@@ -68,7 +68,8 @@ Enforced section order (defined in code):
 
 ### API contract (proxy → browser)
 ```jsonc
-// POST /api/generate  { "issueKey": "KAN-5" }  ->
+// POST /api/generate  { "issueKey": "KAN-5", "settings": { /* optional overrides:
+//   jiraBaseUrl, jiraEmail, jiraToken, groqKey — blank/absent falls back to .env */ } }  ->
 {
   "issue":       { /* trimmed raw fields for display */ },
   "normalized":  { /* Normalized issue schema above */ },
@@ -86,7 +87,7 @@ Enforced section order (defined in code):
 ## Maintenance Log
 
 - 2026-06-09: Project blueprint approved (approach B: two-stage extract→generate).
-- 2026-06-09: Built server (config/jira/groq/index) + Vite/React UI under TDD; 17 unit tests
-  passing. Live end-to-end verified against KAN-5 (HTTP 200, 9 enforced sections, gaps[]
+- 2026-06-09: Built server (config/jira/groq/index) + Vite/React UI under TDD; 13 unit tests
+  passing (`npm test`). Live end-to-end verified against KAN-5 (HTTP 200, 9 enforced sections, gaps[]
   populated, Sample Test Cases table). Frontend renders DOMPurify-sanitized Markdown.
   GROQ JSON mode reliable first-try; model `openai/gpt-oss-120b` confirmed working.
