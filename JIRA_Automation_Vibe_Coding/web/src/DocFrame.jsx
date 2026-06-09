@@ -18,8 +18,10 @@ export default function DocFrame({ doc, issueKey, state, onGenerate }) {
   const ready = !!content;
   const download = () => {
     const base = `${doc.file}_${issueKey || 'ISSUE'}`;
-    if (doc.kind === 'markdown') downloadDocx(content.markdown, `${base}.docx`);
-    else downloadXlsx(content.columns, content.rows, doc.title, `${base}.xlsx`);
+    try {
+      if (doc.kind === 'markdown') downloadDocx(content.markdown, `${base}.docx`).catch((e) => alert(`Download failed: ${e.message}`));
+      else downloadXlsx(content.columns, content.rows, doc.title, `${base}.xlsx`);
+    } catch (e) { alert(`Download failed: ${e.message}`); }
   };
   const btn = (bg, label, onClick, disabled) => (
     <button onClick={onClick} disabled={disabled}

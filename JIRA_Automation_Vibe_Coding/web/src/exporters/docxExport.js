@@ -23,7 +23,7 @@ function tableToDocx(token) {
 export function markdownToDocxChildren(markdown) {
   const children = [];
   for (const t of marked.lexer(markdown || '')) {
-    if (t.type === 'heading') children.push(new Paragraph({ heading: HEADINGS[Math.min(t.depth, 6) - 1], children: [new TextRun({ text: t.text, bold: true })] }));
+    if (t.type === 'heading') children.push(new Paragraph({ heading: HEADINGS[Math.max(1, Math.min(t.depth, 6)) - 1], children: [new TextRun({ text: t.text, bold: true })] }));
     else if (t.type === 'paragraph') children.push(new Paragraph({ children: inlineRuns(t.text) }));
     else if (t.type === 'list') for (const it of t.items) children.push(new Paragraph({ bullet: { level: 0 }, children: inlineRuns(it.text) }));
     else if (t.type === 'table') children.push(tableToDocx(t));
