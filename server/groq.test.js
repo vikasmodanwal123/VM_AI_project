@@ -11,6 +11,7 @@ test('parseExtract returns normalized fields and gaps array', () => {
   assert.equal(n.key, 'KAN-5');
   assert.deepEqual(n.acceptanceCriteria, ['User can log in']);
   assert.deepEqual(n.gaps, ['No error-state defined']);
+  assert.equal(n.issueType, 'Unknown');
 });
 
 test('parseExtract defaults missing arrays to []', () => {
@@ -24,7 +25,15 @@ test('parseExtract throws on malformed JSON', () => {
 });
 
 test('PLAN_SECTIONS is the enforced order from the constitution', () => {
-  assert.equal(PLAN_SECTIONS[0], 'Overview');
-  assert.equal(PLAN_SECTIONS[PLAN_SECTIONS.length - 1], 'Open Questions / TBD');
-  assert.ok(PLAN_SECTIONS.includes('Sample Test Cases'));
+  assert.deepEqual(PLAN_SECTIONS, [
+    'Overview',
+    'Scope (In Scope / Out of Scope)',
+    'Test Objectives',
+    'Test Strategy',
+    'Test Scenarios',
+    'Sample Test Cases',
+    'Entry & Exit Criteria',
+    'Risks & Mitigations',
+    'Open Questions / TBD',
+  ]);
 });
