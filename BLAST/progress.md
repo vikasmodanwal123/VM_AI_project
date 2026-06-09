@@ -36,4 +36,16 @@ Booted proxy on :8787, POST /api/generate {"issueKey":"KAN-5"} → **HTTP 200**.
 - `.env` credentials valid; model `openai/gpt-oss-120b` working.
 - No errors. Two-stage flow latency acceptable (single request, well under 150s timeout).
 
-_Next: Task 7 (Vite+React frontend), Task 8 (UI), Task 9 (SOPs/README/finalize)._
+### Tasks 7+8 — Frontend (Vite + React) ✅
+- Built `web/` (package.json, vite.config.js, index.html, src/main, api, App, Settings,
+  PlanView). Vite dev-proxy forwards `/api` → :8787. Production build passes (35 modules).
+- Stylize/security pass: rendered Markdown sanitized with DOMPurify; "Copied!" feedback on
+  the copy button; `aria-label` on the issue-key input; gaps list keyed by content.
+
+### Task 9 — Docs & finalize ✅
+- Wrote `architecture/jira-fetch.md` and `architecture/plan-generation.md` (Layer 1 SOPs),
+  `README.md` (setup/run/test), and updated `task_plan.md` + `gemini.md` maintenance log.
+
+**Build status: complete.** Backend live-verified; frontend build-verified. Remaining: user
+runs `npm start` + `npm run dev --prefix web` and clicks Generate to confirm in-browser, then
+optional cloud deploy (BLAST Phase 5) if desired.
