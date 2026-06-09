@@ -12,3 +12,6 @@ web/dist/
 
 # Logs
 *.log
+
+# Vercel
+.vercel
