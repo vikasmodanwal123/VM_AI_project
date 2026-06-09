@@ -22,30 +22,32 @@ client-side downloads, modern dark 2×2 UI. Architecture reused from prior BLAST
 - [x] Behavioral rules: never invent; secrets server-side; deterministic structure
 - [x] Data schemas in `gemini.md`; prompts in `prompt.md`
 
-## Phase 2 — Link
-- [ ] Scaffold `server/` (Express, dotenv, :8787)
-- [ ] `/api/extract` live against KAN-5
-- [ ] GROQ handshake for each docType
+## Phase 2 — Link ✅
+- [x] Scaffold `server/` (Express, dotenv, :8787)
+- [x] `/api/extract` live against KAN-5
+- [x] GROQ handshake for each docType (all 4 verified live)
 
-## Phase 3 — Architect
-- [ ] SOPs `architecture/{jira-fetch,doc-generation}.md`
-- [ ] `server/config.js`, `server/jira.js` (ADF)
-- [ ] `server/prompts.js` (from prompt.md)
-- [ ] `server/groq.js`: extract + 4 generators (plan/strategy markdown; cases/traceability JSON)
-- [ ] `server/index.js`: `/api/extract`, `/api/generate`
-- [ ] `web/`: dark 2×2 UI (App, Settings, DocFrame, api)
-- [ ] `web/src/exporters/`: docxExport (markdown→docx), xlsxExport (rows→xlsx)
+## Phase 3 — Architect ✅
+- [x] SOPs `architecture/{jira-fetch,doc-generation}.md`
+- [x] `server/config.js`, `server/jira.js` (ADF)
+- [x] `server/prompts.js` (mirror of prompt.md)
+- [x] `server/groq.js`: extract + 4 generators (plan/strategy markdown; cases/traceability JSON) + 429 backoff
+- [x] `server/index.js`: `/api/extract`, `/api/generate`
+- [x] `web/`: dark 2×2 UI (App, Settings, DocFrame, api, theme)
+- [x] `web/src/exporters/`: docxExport (markdown→docx), xlsxExport (rows→xlsx)
 
-## Phase 4 — Stylize
-- [ ] Modern dark theme, color-coded cards, button styling, loading/error/gaps states
-- [ ] Verify docx/xlsx open cleanly; present to user
+## Phase 4 — Stylize ✅
+- [x] Modern dark theme, color-coded cards, button styling, loading/error/gaps states
+- [ ] Verify docx/xlsx open cleanly in Word/Excel; present to user  ← awaiting user run
 
 ## Phase 5 — Trigger
-- [ ] README run instructions; maintenance log in `gemini.md`
+- [x] README run instructions; maintenance log in `gemini.md`
+- [ ] (Optional) cloud deploy if desired later
 
-## Tests
-- [ ] config, ADF→text unit tests
-- [ ] groq: 4 prompt builders + JSON parsers (cases/traceability)
-- [ ] exporters: xlsx rows→sheet smoke; markdown→docx smoke
-- [ ] live E2E: all 4 docs for KAN-5
-- [ ] frontend build
+## Tests ✅
+- [x] config (2), ADF→text + fetchIssue (4) unit tests
+- [x] prompts: 4 builders + constants (4); groq: parsers + 429 retry (5)
+- [x] exporters: rows→aoa + markdown→docx smokes (3)
+- [x] live E2E: all 4 docs for KAN-5 (after 429 self-anneal)
+- [x] frontend production build passes
+Total: 15 server tests + 3 web exporter tests, all passing.

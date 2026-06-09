@@ -30,4 +30,18 @@
   generation. Patched `groqChat` to honor `retry-after` with capped exponential backoff (+ unit
   test). Re-ran: all four docs succeed. 15 server tests pass.
 
-_Next: Task 7 (frontend scaffold), Task 8 (exporters), Task 9 (UI), Task 10 (docs)._
+### Tasks 7+8 — Frontend scaffold + exporters ✅
+- `web/` scaffolded (Vite + React + marked + dompurify + docx + xlsx); dark `theme.js`, `api.js`.
+- Exporters: `docxExport` (marked tokens → docx) + `xlsxExport` (rows → SheetJS) + 3 unit tests.
+
+### Task 9 — UI (dark 2×2) ✅
+- `Settings`, `DocFrame` (markdown render / table render + Generate/Download), `App` (fetch-once
+  extract cache, per-frame generate, Generate All sequential). Production build passes (40 modules).
+- Hardening: download errors surfaced via alert; heading depth clamped in docx mapper.
+
+### Task 10 — Docs & finalize ✅
+- `architecture/jira-fetch.md`, `architecture/doc-generation.md`, `README.md`; updated memory + gemini.md log.
+
+**Build complete.** Backend live-verified (all 4 docs for KAN-5); frontend build-verified; 18 tests
+passing (15 server + 3 web). Remaining: user runs `npm start` + `npm run dev --prefix web`, generates,
+and confirms the downloaded .docx/.xlsx open in Word/Excel.

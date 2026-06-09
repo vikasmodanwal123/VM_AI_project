@@ -88,3 +88,6 @@ per-card loading/error/gaps.
 ## Maintenance Log
 - 2026-06-09: Blueprint approved — 4 generators, fetch-once extract, client-side docx/xlsx,
   modern dark 2×2 UI. Config from `sys.env` → `.env`.
+- 2026-06-09: Built under TDD (15 server + 3 web tests). Live-verified all 4 docs for KAN-5.
+  Self-anneal: GROQ free-tier 8000 TPM → 429 handled via retry-after backoff in `groqChat`
+  ([[doc-generation]] SOP). Frontend production build passes. Prompts catalogued in `prompt.md`.
