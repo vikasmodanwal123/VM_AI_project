@@ -46,4 +46,5 @@ test('buildGeneratePrompt lists every enforced section and feeds gaps', () => {
   for (const s of PLAN_SECTIONS) assert.ok(prompt.includes(s), `missing section: ${s}`);
   assert.ok(prompt.includes('No perf target'));
   assert.ok(prompt.includes('ID | Title | Steps | Expected Result'));
+  assert.ok(prompt.includes('level-2 Markdown heading'));
 });

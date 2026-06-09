@@ -67,15 +67,15 @@ export async function extractIssue(cfg, issue) {
 }
 
 export function buildGeneratePrompt(n) {
-  const sections = PLAN_SECTIONS.map((s, i) => `${i + 1}. ## ${s}`).join('\n');
+  const sections = PLAN_SECTIONS.map((s, i) => `${i + 1}. ${s}`).join('\n');
   const gaps = n.gaps.length ? n.gaps.map((g) => `- ${g}`).join('\n') : '- (none reported)';
   const ac = n.acceptanceCriteria.length ? n.acceptanceCriteria.map((a) => `- ${a}`).join('\n') : '- (none provided)';
   return [
     `Write a Standard QA Test Plan in Markdown for Jira issue ${n.key} (${n.issueType}).`,
-    `Use EXACTLY these top-level sections, in this order:`,
+    `Use EXACTLY these sections, in this order, each as a level-2 Markdown heading (e.g. "## Overview"):`,
     sections,
     ``,
-    `Issue summary: ${n.summary}`,
+    `Issue summary: ${n.summary || '(empty)'}`,
     `Description:\n${n.description || '(empty)'}`,
     `Acceptance criteria:\n${ac}`,
     `Known gaps (put these verbatim under "Open Questions / TBD"; do NOT invent answers):\n${gaps}`,
