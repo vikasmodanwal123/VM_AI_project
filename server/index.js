@@ -20,6 +20,9 @@ app.post('/api/generate', async (req, res) => {
     if (!cfg.jiraBaseUrl || !cfg.jiraToken) {
       return res.status(400).json({ error: 'Missing Jira config. Check .env or settings.' });
     }
+    if (!cfg.groqKey) {
+      return res.status(400).json({ error: 'Missing GROQ API key. Check .env or settings.' });
+    }
     const issue = await fetchIssue(cfg, issueKey);          // 1. fetch
     const normalized = await extractIssue(cfg, issue);      // 2. extract (+gaps)
     const testPlanMarkdown = await generatePlan(cfg, normalized); // 3. generate
