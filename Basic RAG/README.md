@@ -82,3 +82,8 @@ npm start
 
 - The current doc path is `data/VWO Project Requirement API Testing ( HLR).docx`.
 - If you prefer a PDF file, update `src/server/rag.js` to use `pdf-parse` instead of `mammoth`.
+
+## GitHub Showcase
+
+- Project framework doc: `framework.md`
+- GitHub UI HTML page: `github-ui.html`

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic RAG Explorer - GitHub UI Showcase</title>
+  <style>
+    :root {
+      --bg: #06112d;
+      --bg-soft: #0b1a44;
+      --card: #10245c;
+      --line: #2d4ea2;
+      --text: #e8f0ff;
+      --muted: #9eb6ec;
+      --accent: #69c0ff;
+      --ok: #67f2b2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, #16367f 0%, #06112d 50%, #04091c 100%);
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 42px;
+    }
+    .hero {
+      border: 1px solid var(--line);
+      background: rgba(10, 24, 61, 0.9);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+    }
+    .hero p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .links {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: var(--text);
+      text-decoration: none;
+      background: rgba(13, 33, 84, 0.85);
+      font-weight: 600;
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #46a2ff, #8dd6ff);
+      color: #06203f;
+      border: none;
+    }
+    .section {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(10, 24, 61, 0.86);
+      padding: 16px;
+    }
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(110px, 1fr));
+      gap: 10px;
+    }
+    .step {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 10px;
+      min-height: 88px;
+    }
+    .step b {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+    .step span {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .status {
+      color: var(--ok);
+      font-weight: 600;
+    }
+    .footer {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 980px) {
+      .pipeline { grid-template-columns: repeat(3, minmax(120px, 1fr)); }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>Basic RAG Explorer - GitHub UI Showcase</h1>
+      <p>
+        End-to-end RAG project with document ingestion, semantic retrieval, Groq-based answering,
+        source evidence, and live dashboard metrics.
+      </p>
+      <div class="links">
+        <a class="btn primary" href="https://basic-rag-explorer-v1.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo</a>
+        <a class="btn" href="./README.md">Readme</a>
+        <a class="btn" href="./framework.md">Framework</a>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>Pipeline</h2>
+      <div class="pipeline">
+        <article class="step"><b>1. PDF Loader</b><span>Load PDF/DOCX file</span></article>
+        <article class="step"><b>2. Chunker</b><span>Split text chunks</span></article>
+        <article class="step"><b>3. Embedder</b><span>Create vector embeddings</span></article>
+        <article class="step"><b>4. ChromaDB</b><span>Store vectors</span></article>
+        <article class="step"><b>5. Retriever</b><span>Top-K semantic search</span></article>
+        <article class="step"><b>6. Groq LLM</b><span>Generate grounded answer</span></article>
+        <article class="step"><b>7. Answer</b><span>Traceable response</span></article>
+      </div>
+    </section>
+
+    <section class="section grid">
+      <article>
+        <h2>Core Features</h2>
+        <ul>
+          <li>Upload and switch between project documents</li>
+          <li>One-click ingestion with collection reset</li>
+          <li>RAG Q&A with retrieval evidence and citations</li>
+          <li>Conversation history + Markdown/JSON export</li>
+          <li>Live metrics for ingestion, retrieval, and LLM</li>
+        </ul>
+      </article>
+      <article>
+        <h2>Current State</h2>
+        <ul>
+          <li><span class="status">Frontend:</span> React + Vite dashboard</li>
+          <li><span class="status">Backend:</span> Express API routes</li>
+          <li><span class="status">Vector Store:</span> ChromaDB</li>
+          <li><span class="status">Model:</span> Groq API integration</li>
+          <li><span class="status">Deployed:</span> Vercel (UI project)</li>
+        </ul>
+      </article>
+    </section>
+
+    <p class="footer">
+      Tip: Enable GitHub Pages for this repository folder to host this HTML as a public project showcase page.
+    </p>
+  </div>
+</body>
+</html>
